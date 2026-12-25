@@ -475,6 +475,307 @@
     .year-nav-toggle { padding: 9px 12px; }
   }
 
+  /* ================= CHRISTMAS BANNER ================= */
+
+  .xmas {
+    position: relative;
+    z-index: 5;
+    overflow: hidden;
+    padding: 34px 12px 26px;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(255,255,255,0.14), transparent 40%),
+      linear-gradient(135deg, #0B3D2E, #14532D 45%, #0B3D2E 70%, #7a0f1b);
+    background-size: 100% 100%, 200% 200%;
+    box-shadow: 0 12px 28px -12px rgba(11, 61, 46, 0.7);
+    transform-origin: top center;
+    animation: xmas-drop 1.5s cubic-bezier(0.28, 1.45, 0.5, 1) both,
+               xmas-sway 6s ease-in-out 1.6s infinite,
+               xmas-bg 10s ease-in-out infinite;
+  }
+
+  @keyframes xmas-drop {
+    from { transform: translateY(-115%); }
+    to   { transform: translateY(0); }
+  }
+
+  @keyframes xmas-sway {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(0.25deg); }
+    75%      { transform: rotate(-0.25deg); }
+  }
+
+  @keyframes xmas-bg {
+    0%, 100% { background-position: 0 0, 0% 50%; }
+    50%      { background-position: 0 0, 100% 50%; }
+  }
+
+  /* string of blinking bulbs */
+  .xmas-lights {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 30px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 6px;
+    pointer-events: none;
+  }
+
+  .xmas-lights::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 6px;
+    height: 2px;
+    background: #052e22;
+  }
+
+  .xmas-bulb {
+    position: relative;
+    width: 10px;
+    height: 15px;
+    margin-top: 6px;
+    border-radius: 50% 50% 55% 55%;
+    background: currentColor;
+    box-shadow: 0 0 10px 3px currentColor;
+    animation: xmas-bulb 1.3s ease-in-out infinite;
+  }
+  .xmas-bulb:nth-child(even) { margin-top: 12px; }
+
+  @keyframes xmas-bulb {
+    0%, 100% { opacity: 1;    filter: brightness(1.25); }
+    50%      { opacity: 0.25; filter: brightness(0.6); }
+  }
+
+  /* snow */
+  .xmas-snow { position: absolute; inset: 0; pointer-events: none; }
+
+  .xmas-flake {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.85;
+    filter: blur(0.4px);
+    animation: xmas-fall linear infinite;
+  }
+
+  @keyframes xmas-fall {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(14px, 110px); }
+    100% { transform: translate(-6px, 240px); opacity: 0.1; }
+  }
+
+  .xmas-star {
+    position: absolute;
+    font-size: 18px;
+    color: #FFD166;
+    pointer-events: none;
+    animation: cd-twinkle 1.6s ease-in-out infinite;
+  }
+  .xmas-star.st1 { left: 7%;  top: 44%; }
+  .xmas-star.st2 { left: 30%; top: 22%; color: #FF6B8A; animation-delay: 0.4s; }
+  .xmas-star.st3 { right: 28%; top: 26%; color: #7FE3FF; animation-delay: 0.8s; }
+  .xmas-star.st4 { right: 6%;  top: 50%; color: #B388FF; animation-delay: 1.2s; }
+
+  .xmas-inner {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(6px, 2vw, 22px);
+  }
+
+  .xmas-char {
+    flex: none;
+    height: 96px;
+    width: auto;
+    overflow: visible;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35));
+    animation: char-drop 1.1s cubic-bezier(0.3, 1.6, 0.5, 1) both,
+               char-dance 1.1s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  .xmas-char.santa { height: 108px; }
+  .xmas-char.e1 { animation-delay: 1.0s, 2.1s; }
+  .xmas-char.santa { animation-delay: 1.2s, 2.3s; animation-duration: 1.1s, 1.4s; }
+  .xmas-char.e2 { animation-delay: 1.4s, 2.5s; }
+  .xmas-char.e3 { animation-delay: 1.6s, 2.7s; animation-duration: 1.1s, 0.9s; }
+
+  @keyframes char-drop {
+    from { translate: 0 -260px; opacity: 0; }
+    to   { translate: 0 0; opacity: 1; }
+  }
+
+  @keyframes char-dance {
+    0%, 100% { transform: rotate(-4deg) translateY(0); }
+    50%      { transform: rotate(4deg) translateY(-7px); }
+  }
+
+  .xmas-char .bell, .xmas-char .pom { animation: xmas-blinkfill 1s steps(1) infinite; }
+  @keyframes xmas-blinkfill { 50% { opacity: 0.45; } }
+
+  .xmas-msg {
+    flex: 0 1 auto;
+    text-align: center;
+    min-width: 0;
+    padding-bottom: 6px;
+  }
+
+  .xmas-title {
+    margin: 0;
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(26px, 6.2vw, 58px);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .xw { display: inline-block; white-space: nowrap; }
+
+  .xl {
+    display: inline-block;
+    translate: 0 -160px;
+    opacity: 0;
+    color: #FF4D6D;
+    animation: xl-drop 0.9s cubic-bezier(0.3, 1.7, 0.5, 1) forwards,
+               xl-color 3s steps(1) infinite,
+               xl-hop 2.2s ease-in-out infinite;
+    animation-delay: calc(0.6s + var(--i) * 0.09s), calc(var(--i) * -0.5s), calc(2.2s + var(--i) * 0.12s);
+  }
+
+  @keyframes xl-drop { to { translate: 0 0; opacity: 1; } }
+
+  @keyframes xl-color {
+    0%    { color: #FF4D6D; }
+    16.6% { color: #FFD166; }
+    33.3% { color: #3DDC84; }
+    50%   { color: #5CC8FF; }
+    66.6% { color: #FF9F1C; }
+    83.3% { color: #D6A2FF; }
+  }
+
+  @keyframes xl-hop {
+    0%, 60%, 100% { transform: translateY(0); }
+    30%           { transform: translateY(-9px) scale(1.12); }
+  }
+
+  .xmas-sub {
+    margin: 6px 0 0;
+    font-size: clamp(12px, 2.4vw, 17px);
+    font-style: italic;
+    font-weight: 600;
+    color: #FFF3D6;
+    animation: xmas-subglow 2s ease-in-out infinite;
+  }
+
+  @keyframes xmas-subglow {
+    0%, 100% { text-shadow: 0 0 4px rgba(255, 209, 102, 0.2); }
+    50%      { text-shadow: 0 0 12px rgba(255, 209, 102, 0.9); }
+  }
+
+  .xmas-candy {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 9px;
+    background: repeating-linear-gradient(135deg, #E63946 0 10px, #fff 10px 20px);
+    background-size: 28px 28px;
+    animation: xmas-candy 1.2s linear infinite;
+  }
+
+  @keyframes xmas-candy {
+    from { background-position: 0 0; }
+    to   { background-position: 28px 0; }
+  }
+
+  @media (max-width: 560px) {
+    .xmas { padding: 52px 8px 22px; }
+    .xmas-char { height: 64px; }
+    .xmas-char.santa { height: 72px; }
+    .xmas-char.e3 { display: none; }
+    .xmas-inner { gap: 4px; }
+  }
+
+  /* ---------- New Year variant ---------- */
+
+  .xmas.ny {
+    background:
+      radial-gradient(circle at 80% 0%, rgba(255,255,255,0.12), transparent 40%),
+      linear-gradient(135deg, #120B3A, #2B1160 45%, #0B1D4D 70%, #4a0d57);
+    background-size: 100% 100%, 200% 200%;
+  }
+
+  .ny .xmas-lights::before { background: #0a0626; }
+
+  .xmas-candy.gold {
+    background: repeating-linear-gradient(135deg, #FFD166 0 10px, #7B2CBF 10px 20px);
+    background-size: 28px 28px;
+  }
+
+  .ny-title { font-size: clamp(22px, 5vw, 50px); }
+  .ny-title .xw { margin: 0 0.08em; }
+  .ny-year .xl { font-weight: 800; }
+
+  .boy.b1 { animation-delay: 1.0s, 2.1s; }
+  .boy.b2 { animation-delay: 1.6s, 2.7s; animation-duration: 1.1s, 0.9s; }
+  .balloons.bl1 { animation: char-drop 1.1s cubic-bezier(0.3, 1.4, 0.5, 1) 1.2s both, balloon-float 3s ease-in-out 2.3s infinite; height: 100px; }
+  .balloons.bl2 { animation: char-drop 1.1s cubic-bezier(0.3, 1.4, 0.5, 1) 1.4s both, balloon-float 3.6s ease-in-out 2.5s infinite; height: 100px; }
+
+  @keyframes balloon-float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-10px) rotate(3deg); }
+  }
+
+  .confetti {
+    position: absolute;
+    top: -14px;
+    width: 6px;
+    height: 11px;
+    opacity: 0.95;
+    animation: confetti-fall linear infinite;
+  }
+
+  @keyframes confetti-fall {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    50%  { transform: translate(16px, 100px) rotate(240deg); }
+    100% { transform: translate(-10px, 230px) rotate(520deg); opacity: 0.15; }
+  }
+
+  .ny-fireworks { position: absolute; inset: 0; pointer-events: none; }
+
+  .fw {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .fw i {
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px 2px currentColor;
+    opacity: 0;
+    animation: fw-burst 2.6s ease-out infinite;
+  }
+
+  @keyframes fw-burst {
+    0%   { opacity: 0; transform: rotate(var(--a)) translateX(0) scale(1); }
+    8%   { opacity: 1; }
+    55%  { opacity: 1; transform: rotate(var(--a)) translateX(var(--d)) scale(0.9); }
+    100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--d) * 1.15)) translateY(14px) scale(0.2); }
+  }
+
+  @media (max-width: 560px) {
+    .balloons { display: none; }
+    .fw { transform: scale(0.7); }
+  }
+
   /* ================= HERO ================= */
 
   .hero {
@@ -1207,6 +1508,9 @@
     .hero-inner, .year-block, .stamp { opacity: 1 !important; transform: none !important; }
     .albums li { opacity: 1 !important; transform: none !important; }
     .route-name, .route-flag { opacity: 1 !important; }
+    .xl { opacity: 1 !important; translate: none !important; }
+    .xmas-char { opacity: 1 !important; translate: none !important; }
+    .fw i { opacity: 0.8 !important; transform: rotate(var(--a)) translateX(var(--d)) !important; }
     .countdown::before, .countdown::after { display: none; }
     .crest-wrap { top: auto; left: auto; bottom: 18px; right: 18px; transform: none !important; }
     .crest-tag { display: none; }
@@ -1281,6 +1585,114 @@
       <li role="none"><a role="menuitem" href="https://jcc.rangith.com/China_Tour_2027.html" target="_blank" rel="noopener">🇨🇳 China</a></li>
     </ul>
   </nav>
+
+  <section class="xmas" id="xmas" aria-label="Merry Christmas">
+    <div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+    <div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
+    <span class="xmas-star st1" aria-hidden="true">&#10022;</span><span class="xmas-star st2" aria-hidden="true">&#10022;</span><span class="xmas-star st3" aria-hidden="true">&#10022;</span><span class="xmas-star st4" aria-hidden="true">&#10022;</span>
+    <div class="xmas-inner">
+      <svg class="xmas-char elf e1" viewBox="0 0 70 92" aria-hidden="true" style="--hat:#E63946;--coat:#2A9D4F">
+      <path d="M14 92C14 70 24 62 35 62C46 62 56 70 56 92Z" fill="var(--coat)"/>
+      <path d="M22 62L26 68L30 62L35 69L40 62L44 68L48 62Z" fill="#fff"/>
+      <rect x="14" y="80" width="42" height="6" fill="#222"/><rect x="30" y="78.5" width="10" height="9" rx="1.5" fill="#F4C430"/>
+      <path d="M22 46L7 37L23 54Z" fill="#F6C9A0"/><path d="M48 46L63 37L47 54Z" fill="#F6C9A0"/>
+      <circle cx="35" cy="47" r="13.5" fill="#F6C9A0"/>
+      <circle cx="30" cy="45" r="1.9" fill="#222"/><circle cx="40" cy="45" r="1.9" fill="#222"/>
+      <circle cx="26.5" cy="50" r="2.6" fill="#FF8FA3" opacity=".6"/><circle cx="43.5" cy="50" r="2.6" fill="#FF8FA3" opacity=".6"/>
+      <path d="M29.5 51.5Q35 57.5 40.5 51.5" stroke="#8a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M20 41L33 4C40 14 45 26 50 41Z" fill="var(--hat)"/>
+      <rect x="19" y="37" width="32" height="7" rx="3.5" fill="#fff"/>
+      <circle cx="33" cy="4" r="4.5" fill="#F4C430" class="bell"/>
+    </svg>
+      <svg class="xmas-char santa" viewBox="0 0 80 92" aria-hidden="true">
+      <path d="M12 92C12 68 24 60 40 60C56 60 68 68 68 92Z" fill="#D62828"/>
+      <rect x="12" y="80" width="56" height="7" fill="#1b1b1b"/><rect x="34" y="78.5" width="12" height="10" rx="2" fill="#F4C430"/><rect x="37.5" y="81.5" width="5" height="4" fill="#1b1b1b"/>
+      <ellipse cx="40" cy="62" rx="19" ry="6" fill="#fff"/>
+      <circle cx="40" cy="42" r="15" fill="#F6C9A0"/>
+      <path d="M23 41C21 60 31 72 40 72C49 72 59 60 57 41C52 51 28 51 23 41Z" fill="#fff" stroke="#E4E4E4" stroke-width="1"/>
+      <ellipse cx="33" cy="47" rx="6.5" ry="3.4" fill="#fff" stroke="#E4E4E4" stroke-width=".8"/><ellipse cx="47" cy="47" rx="6.5" ry="3.4" fill="#fff" stroke="#E4E4E4" stroke-width=".8"/>
+      <circle cx="40" cy="43" r="3" fill="#E5766B"/>
+      <circle cx="34" cy="38" r="2" fill="#222"/><circle cx="46" cy="38" r="2" fill="#222"/><circle cx="34.7" cy="37.3" r=".6" fill="#fff"/><circle cx="46.7" cy="37.3" r=".6" fill="#fff"/>
+      <circle cx="29.5" cy="43" r="3" fill="#FF8FA3" opacity=".55"/><circle cx="50.5" cy="43" r="3" fill="#FF8FA3" opacity=".55"/>
+      <path d="M24 33C23 14 36 6 50 9C58 11 63 19 61 27L58 34C48 29 34 29 24 33Z" fill="#D62828"/>
+      <rect x="22" y="30" width="38" height="9" rx="4.5" fill="#fff"/>
+      <circle cx="62" cy="25" r="5.5" fill="#fff" class="pom"/>
+    </svg>
+      <div class="xmas-msg">
+        <h2 class="xmas-title" id="xmasTitle" aria-label="Merry Christmas!"><span class="xw" aria-hidden="true">Merry</span> <span class="xw" aria-hidden="true">Christmas!</span></h2>
+        <p class="xmas-sub">To All the Young Boys of the 1980 Batch</p>
+      </div>
+      <svg class="xmas-char elf e2" viewBox="0 0 70 92" aria-hidden="true" style="--hat:#1D70B8;--coat:#C1121F">
+      <path d="M14 92C14 70 24 62 35 62C46 62 56 70 56 92Z" fill="var(--coat)"/>
+      <path d="M22 62L26 68L30 62L35 69L40 62L44 68L48 62Z" fill="#fff"/>
+      <rect x="14" y="80" width="42" height="6" fill="#222"/><rect x="30" y="78.5" width="10" height="9" rx="1.5" fill="#F4C430"/>
+      <path d="M22 46L7 37L23 54Z" fill="#F6C9A0"/><path d="M48 46L63 37L47 54Z" fill="#F6C9A0"/>
+      <circle cx="35" cy="47" r="13.5" fill="#F6C9A0"/>
+      <circle cx="30" cy="45" r="1.9" fill="#222"/><circle cx="40" cy="45" r="1.9" fill="#222"/>
+      <circle cx="26.5" cy="50" r="2.6" fill="#FF8FA3" opacity=".6"/><circle cx="43.5" cy="50" r="2.6" fill="#FF8FA3" opacity=".6"/>
+      <path d="M29.5 51.5Q35 57.5 40.5 51.5" stroke="#8a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M20 41L33 4C40 14 45 26 50 41Z" fill="var(--hat)"/>
+      <rect x="19" y="37" width="32" height="7" rx="3.5" fill="#fff"/>
+      <circle cx="33" cy="4" r="4.5" fill="#F4C430" class="bell"/>
+    </svg>
+      <svg class="xmas-char elf e3" viewBox="0 0 70 92" aria-hidden="true" style="--hat:#F4A300;--coat:#2A9D4F">
+      <path d="M14 92C14 70 24 62 35 62C46 62 56 70 56 92Z" fill="var(--coat)"/>
+      <path d="M22 62L26 68L30 62L35 69L40 62L44 68L48 62Z" fill="#fff"/>
+      <rect x="14" y="80" width="42" height="6" fill="#222"/><rect x="30" y="78.5" width="10" height="9" rx="1.5" fill="#F4C430"/>
+      <path d="M22 46L7 37L23 54Z" fill="#F6C9A0"/><path d="M48 46L63 37L47 54Z" fill="#F6C9A0"/>
+      <circle cx="35" cy="47" r="13.5" fill="#F6C9A0"/>
+      <circle cx="30" cy="45" r="1.9" fill="#222"/><circle cx="40" cy="45" r="1.9" fill="#222"/>
+      <circle cx="26.5" cy="50" r="2.6" fill="#FF8FA3" opacity=".6"/><circle cx="43.5" cy="50" r="2.6" fill="#FF8FA3" opacity=".6"/>
+      <path d="M29.5 51.5Q35 57.5 40.5 51.5" stroke="#8a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M20 41L33 4C40 14 45 26 50 41Z" fill="var(--hat)"/>
+      <rect x="19" y="37" width="32" height="7" rx="3.5" fill="#fff"/>
+      <circle cx="33" cy="4" r="4.5" fill="#F4C430" class="bell"/>
+    </svg>
+    </div>
+    <div class="xmas-candy" aria-hidden="true"></div>
+  </section>
+
+  <section class="xmas ny" id="newyear" aria-label="Happy New Year">
+    <div class="xmas-lights" aria-hidden="true"></div>
+    <div class="xmas-snow" aria-hidden="true"></div>
+    <div class="ny-fireworks" aria-hidden="true"></div>
+    <span class="xmas-star st1" aria-hidden="true">&#10022;</span><span class="xmas-star st2" aria-hidden="true">&#10022;</span><span class="xmas-star st3" aria-hidden="true">&#10022;</span><span class="xmas-star st4" aria-hidden="true">&#10022;</span>
+    <div class="xmas-inner">
+      <svg class="xmas-char boy b1" viewBox="0 0 70 92" aria-hidden="true" style="--hat:#FF4D6D;--shirt:#1D70B8;--tie:#FFD166">
+      <path d="M12 92C12 70 23 62 35 62C47 62 58 70 58 92Z" fill="var(--shirt)"/>
+      <path d="M29 63L35 70L41 63Z" fill="#fff"/>
+      <path d="M35 70L28 75L28 66ZM35 70L42 75L42 66Z" fill="var(--tie)"/><circle cx="35" cy="70" r="2.6" fill="var(--tie)"/>
+      <circle cx="35" cy="47" r="14" fill="#F6C9A0"/>
+      <path d="M21 44C21 32 49 32 49 44C44 38 26 38 21 44Z" fill="#3b2a20"/>
+      <circle cx="30" cy="47" r="1.9" fill="#222"/><circle cx="40" cy="47" r="1.9" fill="#222"/>
+      <circle cx="26.5" cy="52" r="2.6" fill="#FF8FA3" opacity=".6"/><circle cx="43.5" cy="52" r="2.6" fill="#FF8FA3" opacity=".6"/>
+      <path d="M28.5 53Q35 60 41.5 53Z" fill="#8a1c2b"/>
+      <path d="M22 37L35 3L48 37Z" fill="var(--hat)"/>
+      <circle cx="30" cy="26" r="2.2" fill="#fff" opacity=".85"/><circle cx="37" cy="17" r="2" fill="#FFD166"/><circle cx="40" cy="29" r="2.2" fill="#fff" opacity=".85"/><circle cx="33" cy="33" r="1.6" fill="#FFD166"/>
+      <circle cx="35" cy="3" r="4.5" fill="#FFD166" class="bell"/>
+    </svg>
+      <svg class="xmas-char balloons bl1" viewBox="0 0 68 92" aria-hidden="true"><ellipse cx="14" cy="26" rx="11" ry="14" fill="#FF4D6D"/><ellipse cx="10" cy="20" rx="3" ry="4.5" fill="#fff" opacity=".45"/><path d="M14 40Q16 62 40 92" stroke="#e8e8e8" stroke-width="1.2" fill="none"/><ellipse cx="34" cy="16" rx="11" ry="14" fill="#FFD166"/><ellipse cx="30" cy="10" rx="3" ry="4.5" fill="#fff" opacity=".45"/><path d="M34 30Q32 62 40 92" stroke="#e8e8e8" stroke-width="1.2" fill="none"/><ellipse cx="54" cy="28" rx="11" ry="14" fill="#5CC8FF"/><ellipse cx="50" cy="22" rx="3" ry="4.5" fill="#fff" opacity=".45"/><path d="M54 42Q56 62 40 92" stroke="#e8e8e8" stroke-width="1.2" fill="none"/></svg>
+      <div class="xmas-msg">
+        <h2 class="xmas-title ny-title" aria-label="Happy New Year!"><span class="xw" aria-hidden="true">Happy</span> <span class="xw" aria-hidden="true">New</span> <span class="xw" aria-hidden="true">Year</span> <span class="xw ny-year" aria-hidden="true">2027!</span></h2>
+        <p class="xmas-sub">To All the Young Boys of the 1980 Batch</p>
+      </div>
+      <svg class="xmas-char balloons bl2" viewBox="0 0 68 92" aria-hidden="true"><ellipse cx="14" cy="26" rx="11" ry="14" fill="#FF4D6D"/><ellipse cx="10" cy="20" rx="3" ry="4.5" fill="#fff" opacity=".45"/><path d="M14 40Q16 62 40 92" stroke="#e8e8e8" stroke-width="1.2" fill="none"/><ellipse cx="34" cy="16" rx="11" ry="14" fill="#FFD166"/><ellipse cx="30" cy="10" rx="3" ry="4.5" fill="#fff" opacity=".45"/><path d="M34 30Q32 62 40 92" stroke="#e8e8e8" stroke-width="1.2" fill="none"/><ellipse cx="54" cy="28" rx="11" ry="14" fill="#5CC8FF"/><ellipse cx="50" cy="22" rx="3" ry="4.5" fill="#fff" opacity=".45"/><path d="M54 42Q56 62 40 92" stroke="#e8e8e8" stroke-width="1.2" fill="none"/></svg>
+      <svg class="xmas-char boy b2" viewBox="0 0 70 92" aria-hidden="true" style="--hat:#3DDC84;--shirt:#7B2CBF;--tie:#FF9F1C">
+      <path d="M12 92C12 70 23 62 35 62C47 62 58 70 58 92Z" fill="var(--shirt)"/>
+      <path d="M29 63L35 70L41 63Z" fill="#fff"/>
+      <path d="M35 70L28 75L28 66ZM35 70L42 75L42 66Z" fill="var(--tie)"/><circle cx="35" cy="70" r="2.6" fill="var(--tie)"/>
+      <circle cx="35" cy="47" r="14" fill="#F6C9A0"/>
+      <path d="M21 44C21 32 49 32 49 44C44 38 26 38 21 44Z" fill="#3b2a20"/>
+      <circle cx="30" cy="47" r="1.9" fill="#222"/><circle cx="40" cy="47" r="1.9" fill="#222"/>
+      <circle cx="26.5" cy="52" r="2.6" fill="#FF8FA3" opacity=".6"/><circle cx="43.5" cy="52" r="2.6" fill="#FF8FA3" opacity=".6"/>
+      <path d="M28.5 53Q35 60 41.5 53Z" fill="#8a1c2b"/>
+      <path d="M22 37L35 3L48 37Z" fill="var(--hat)"/>
+      <circle cx="30" cy="26" r="2.2" fill="#fff" opacity=".85"/><circle cx="37" cy="17" r="2" fill="#FFD166"/><circle cx="40" cy="29" r="2.2" fill="#fff" opacity=".85"/><circle cx="33" cy="33" r="1.6" fill="#FFD166"/>
+      <circle cx="35" cy="3" r="4.5" fill="#FFD166" class="bell"/>
+    </svg>
+    </div>
+    <div class="xmas-candy gold" aria-hidden="true"></div>
+  </section>
 
   <header class="hero">
     <div class="hero-watermark" aria-label="JCC Young Boys of the 1980 Batch">
@@ -1699,6 +2111,98 @@
       setInterval(update, 60 * 60 * 1000);                 // refresh hourly (covers midnight)
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible') update();
+      });
+    })();
+  </script>
+
+<script>
+    // Seasonal banners.
+    //   Christmas banner: shown only on December 24 and 25   (preview: add ?xmas to the address)
+    //   New Year banner:  shown only on January 1            (preview: add ?newyear to the address)
+    (function () {
+      var xm = document.getElementById('xmas'), ny = document.getElementById('newyear');
+      var now = new Date(), m = now.getMonth(), d = now.getDate(), q = location.search;
+      var showNY = (m === 0 && d === 1) || /[?&]newyear/.test(q);
+      var showXmas = !showNY && ((m === 11 && (d === 24 || d === 25)) || /[?&]xmas/.test(q));
+      if (!showXmas && xm) xm.remove();
+      if (!showNY && ny) ny.remove();
+      var box = showNY ? ny : (showXmas ? xm : null);
+      if (!box) return;
+
+      var colors = ['#FF4D6D', '#FFD166', '#3DDC84', '#5CC8FF', '#FF9F1C', '#D6A2FF'];
+
+      // blinking bulbs
+      var lights = box.querySelector('.xmas-lights');
+      function bulbs() {
+        lights.innerHTML = '';
+        var n = Math.max(10, Math.floor(box.clientWidth / 28));
+        for (var i = 0; i < n; i++) {
+          var b = document.createElement('i');
+          b.className = 'xmas-bulb';
+          b.style.color = colors[i % colors.length];
+          b.style.animationDelay = ((i % 6) * 0.22) + 's';
+          lights.appendChild(b);
+        }
+      }
+      bulbs();
+      window.addEventListener('resize', bulbs);
+
+      // falling snow (Christmas) or confetti (New Year)
+      var fall = box.querySelector('.xmas-snow');
+      for (var i = 0; i < (showNY ? 40 : 28); i++) {
+        var f = document.createElement('i');
+        if (showNY) {
+          f.className = 'confetti';
+          f.style.background = colors[i % colors.length];
+          f.style.width = (4 + Math.random() * 4) + 'px';
+          f.style.height = (8 + Math.random() * 6) + 'px';
+        } else {
+          var size = 2 + Math.random() * 4;
+          f.className = 'xmas-flake';
+          f.style.width = f.style.height = size + 'px';
+        }
+        f.style.left = (Math.random() * 100) + '%';
+        f.style.animationDuration = (3.5 + Math.random() * 4.5) + 's';
+        f.style.animationDelay = (-Math.random() * 8) + 's';
+        fall.appendChild(f);
+      }
+
+      // fireworks (New Year)
+      if (showNY) {
+        var yr = now.getFullYear() + (m === 11 ? 1 : 0);
+        var yEl = box.querySelector('.ny-year');
+        if (yEl) yEl.textContent = yr + '!';
+        var fwBox = box.querySelector('.ny-fireworks');
+        var spots = [[8, 62], [20, 30], [34, 70], [48, 22], [62, 68], [76, 28], [90, 60]];
+        spots.forEach(function (sp, k) {
+          var fw = document.createElement('div');
+          fw.className = 'fw';
+          fw.style.left = sp[0] + '%';
+          fw.style.top = sp[1] + '%';
+          fw.style.color = colors[k % colors.length];
+          for (var a = 0; a < 16; a++) {
+            var p = document.createElement('i');
+            p.style.setProperty('--a', (a * 22.5) + 'deg');
+            p.style.setProperty('--d', (30 + (a % 2) * 14) + 'px');
+            p.style.animationDelay = (1.5 + k * 0.45) + 's';
+            fw.appendChild(p);
+          }
+          fwBox.appendChild(fw);
+        });
+      }
+
+      // title letters: drop in, blink colours, hop
+      var idx = 0;
+      box.querySelectorAll('.xmas-title .xw').forEach(function (word) {
+        var text = word.textContent;
+        word.textContent = '';
+        for (var k = 0; k < text.length; k++) {
+          var sp = document.createElement('span');
+          sp.className = 'xl';
+          sp.style.setProperty('--i', idx++);
+          sp.textContent = text.charAt(k);
+          word.appendChild(sp);
+        }
       });
     })();
   </script>
