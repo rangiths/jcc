@@ -792,7 +792,13 @@
     background-size: 28px 28px;
   }
 
-  .pg-title { font-size: clamp(22px, 5.2vw, 52px); }
+  .pg-title {
+    font-family: 'Noto Serif Tamil', 'Nirmala UI', 'Latha', 'Tamil MN', serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: clamp(19px, 4.1vw, 42px);
+    line-height: 1.25;
+  }
   .pg-title .xw { margin: 0 0.08em; }
 
   .pg-tamil {
@@ -1783,7 +1789,7 @@
     <div class="xmas-candy gold" aria-hidden="true"></div>
   </section>
 
-  <section class="xmas pg" id="pongal" aria-label="Happy Thai Pongal">
+  <section class="xmas pg" id="pongal" aria-label="இனிய தைப்பொங்கல் நல்வாழ்த்துகள்">
     <div class="xmas-lights" aria-hidden="true"></div>
     <div class="xmas-snow" aria-hidden="true"></div>
     <svg class="pg-sun s1" viewBox="0 0 100 100" aria-hidden="true">
@@ -1824,7 +1830,7 @@
       <path d="M14 40Q4 28 0 14Q12 22 18 38Z" fill="#2E8B3D"/><path d="M66 40Q76 28 80 14Q68 22 62 38Z" fill="#3FA34D"/>
     </svg>
       <div class="xmas-msg">
-        <h2 class="xmas-title pg-title" aria-label="Happy Thai Pongal!"><span class="xw" aria-hidden="true">Happy</span> <span class="xw" aria-hidden="true">Thai</span> <span class="xw" aria-hidden="true">Pongal!</span></h2>
+        <h2 class="xmas-title pg-title" lang="ta" aria-label="இனிய தைப்பொங்கல் நல்வாழ்த்துகள்!"><span class="xw" aria-hidden="true">இனிய</span> <span class="xw" aria-hidden="true">தைப்பொங்கல்</span> <span class="xw" aria-hidden="true">நல்வாழ்த்துகள்!</span></h2>
         <p class="pg-tamil" lang="ta">பொங்கலோ பொங்கல்!</p>
         <p class="xmas-sub">To All the Young Boys of the 1980 Batch</p>
       </div>
@@ -2374,11 +2380,13 @@
       box.querySelectorAll('.xmas-title .xw').forEach(function (word) {
         var text = word.textContent;
         word.textContent = '';
-        for (var k = 0; k < text.length; k++) {
+        // Tamil letters join into clusters, so the Pongal banner animates whole words
+        var parts = showPG ? [text] : text.split('');
+        for (var k = 0; k < parts.length; k++) {
           var sp = document.createElement('span');
           sp.className = 'xl';
-          sp.style.setProperty('--i', idx++);
-          sp.textContent = text.charAt(k);
+          sp.style.setProperty('--i', showPG ? idx++ * 3 : idx++);
+          sp.textContent = parts[k];
           word.appendChild(sp);
         }
       });

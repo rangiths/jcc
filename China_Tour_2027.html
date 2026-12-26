@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>China Tour 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@700;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -92,10 +95,11 @@
 
 
   /* ---------- Holiday banners (Christmas Dec 24-25, New Year Jan 1) ---------- */
-  .holiday, .sleigh, #snow, #nyfw { display: none; }
+  .holiday, .sleigh, #snow, #nyfw, #petals, .bull { display: none; }
   body.xmas-on .xmas, body.nye-on .nye { display: block; }
   body.xmas-on #snow { display: block; }
   body.nye-on #nyfw { display: block; }
+  body.pongal-on .pongal, body.pongal-on #petals, body.pongal-on .bull { display: block; }
   body.xmas-on .sleigh { display: block; }
   .holiday {
     position: relative; text-align: center; margin: 4px 0 20px; padding: 16px 10px 18px; border-radius: 28px;
@@ -160,8 +164,29 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .holiday, .hol-text, .hol-row span, .hol-sub span, .lights i, .nye .star { animation: none; }
-    .sleigh, #snow, #nyfw { display: none !important; }
+    .sleigh, #snow, #nyfw, #petals, .bull { display: none !important; }
   }
+
+
+  /* ---------- Thai Pongal banner (Tamil) ---------- */
+  .pongal { --glowc: 255,179,0; background: linear-gradient(135deg, #f9a825, #ef6c00 38%, #b53a00 62%, #2e7d32); border: 3px solid #ffe082; }
+  .pongal .hol-text {
+    font-family: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', 'Tamil Sangam MN', 'Lohit Tamil', sans-serif;
+    font-weight: 900; letter-spacing: 0; line-height: 1.32; font-size: clamp(26px, 8.4vw, 72px);
+    background-image: linear-gradient(90deg, #fff, #fff59d, #fff, #ffe0b2, #fff, #fff59d, #fff);
+  }
+  .pongal .hol-tamil {
+    font-family: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', 'Tamil Sangam MN', 'Lohit Tamil', sans-serif;
+    font-weight: 700; font-size: clamp(20px, 6.2vw, 38px); line-height: 1.4; color: #fff8e1; margin-top: 4px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.55); animation: twinkle 1.6s ease-in-out infinite;
+  }
+  .pongal .hol-foot { margin-top: 8px; font-size: clamp(14px, 4.2vw, 22px); font-weight: 800; letter-spacing: 3px; color: #fff3c4; text-shadow: 0 2px 6px rgba(0,0,0,.55); }
+  #petals { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9998; }
+  .bull { position: fixed; top: 14vh; left: 0; white-space: nowrap; font-size: 40px; pointer-events: none; z-index: 9997;
+          animation: sleighFly 24s linear 6s infinite backwards; }
+  .bull span { display: inline-block; animation: bob .7s ease-in-out infinite alternate; }
+  @media (max-width: 480px) { .bull { font-size: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .pongal .hol-tamil { animation: none; } }
 
   /* ---------- Schedule section ---------- */
   .hero {
@@ -313,6 +338,18 @@
     <div class="hol-text"><span>HAPPY</span><span>NEW YEAR!</span></div>
     <div class="hol-sub"><span>⭐</span><span>🥳</span><span>✨</span><span>🥳</span><span>⭐</span></div>
   </div>
+  <div class="holiday pongal" id="pongal" role="button" tabindex="0" title="மீண்டும் பார்க்க தொடவும்">
+    <div class="lights top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hol-row"><span>🌾</span><span>🐄</span><span class="big">🌞</span><span>🐂</span><span>🌾</span></div>
+    <div class="hol-text"><span>இனிய தைப்பொங்கல்</span><span>நல்வாழ்த்துகள்!</span></div>
+    <div class="hol-tamil">பொங்கலோ பொங்கல்!</div>
+    <div class="hol-sub"><span>🌺</span><span>🍚</span><span>🪔</span><span>🍚</span><span>🌺</span></div>
+    <div class="hol-foot">JCC 1980 Batch</div>
+    <div class="lights bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <canvas id="petals"></canvas>
+  <div class="bull" aria-hidden="true"><span>🌾🐂💨</span></div>
+
   <canvas id="snow"></canvas>
   <canvas id="nyfw"></canvas>
   <div class="sleigh" aria-hidden="true"><span>🦌🦌🦌🛷🎅</span></div>
@@ -772,6 +809,62 @@
     })();
     opening();
   }
+})();
+</script>
+<script>
+(function () {
+  // ===== THAI PONGAL DATE — the date changes every year, so update it here once a year =====
+  // Add a line for each year as 'MM-DD' (Thai Pongal falls on Jan 14 or Jan 15). Any year not listed uses PONGAL_DEFAULT.
+  var PONGAL_DEFAULT = '01-14';
+  var PONGAL_BY_YEAR = {
+    2027: '01-14'
+  };
+  // ========================================================================================
+
+  var now = new Date();
+  var mmdd = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  var day = PONGAL_BY_YEAR[now.getFullYear()] || PONGAL_DEFAULT;
+  var q = '';
+  try { q = (new URLSearchParams(window.location.search).get('holiday') || '').toLowerCase(); } catch (e) {}   // ?holiday=pongal previews it
+  if (!(q === 'pongal' || (!q && mmdd === day))) return;
+
+  document.body.classList.add('pongal-on');
+  var banner = document.getElementById('pongal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function replay() {
+    window.scrollTo(0, 0);
+    banner.classList.add('replay'); void banner.offsetWidth; banner.classList.remove('replay');
+  }
+  banner.addEventListener('click', replay);
+  banner.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+  if (reduce) return;
+
+  // ---- never-ending shower of marigold petals ----
+  var canvas = document.getElementById('petals'), ctx = canvas.getContext('2d');
+  var W = 0, H = 0, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize(); window.addEventListener('resize', resize);
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  var COLORS = ['#ffb300', '#ffca28', '#ff8f00', '#ff7043', '#ffd54f', '#f06292', '#9ccc65'];
+  var petals = [], n = window.innerWidth < 600 ? 55 : 100;
+  for (var i = 0; i < n; i++) petals.push({ x: rnd(0, W), y: rnd(0, H), s: rnd(5, 10), vy: rnd(0.7, 1.9), ph: rnd(0, 6.28), sw: rnd(0.4, 1.1), rot: rnd(0, 6.28), vr: rnd(-0.05, 0.05), c: COLORS[(Math.random() * COLORS.length) | 0] });
+  (function tick() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.shadowColor = 'rgba(120,60,0,.45)'; ctx.shadowBlur = 3;
+    for (var i = 0; i < petals.length; i++) {
+      var f = petals[i];
+      f.y += f.vy; f.ph += 0.02; f.x += Math.sin(f.ph) * f.sw; f.rot += f.vr;
+      if (f.y > H + 12) { f.y = -12; f.x = rnd(0, W); }
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+      ctx.fillStyle = f.c; ctx.beginPath(); ctx.ellipse(0, 0, f.s, f.s * 0.55, 0, 0, 6.283); ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  })();
 })();
 </script>
 </body>
