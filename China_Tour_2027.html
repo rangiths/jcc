@@ -280,6 +280,9 @@
     font-weight: 900; font-size: 28px; letter-spacing: -2px;
   }
   .card .lead { font-size: 20px; }
+  .count-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .count-row .da-note { margin: 0; flex: 1; min-width: 0; font-weight: 800; color: #b53a00; }
+  .count-row .count { margin-left: 0; flex: 0 0 auto; }
   .card h2 .free { color: #1c9b45; font-size: .7em; font-weight: 700; }
   .card .lead a { font-size: inherit; word-break: normal; }
   .pay-logos { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 12px; }
@@ -474,6 +477,10 @@
         <div class="body">
           <h2>Digital Arrival Card <span class="free">(free)</span></h2>
           <p class="lead">You can submit it online beforehand via the <a href="https://s.nia.gov.cn/ArrivalCardFillingPC/" target="_blank" rel="noopener">National Immigration Administration</a> (NIA) portal, or the NIA 12367 app.</p>
+          <div class="count-row">
+            <p class="lead da-note">Fill at least 3 days before arrival day.</p>
+            <div class="count c-arrive" data-date="2027-04-12"></div>
+          </div>
         </div>
       </div>
 
